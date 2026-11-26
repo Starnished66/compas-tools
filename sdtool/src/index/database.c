@@ -31,6 +31,8 @@ bool sdtool_open_database(sdtool_database_t *db) {
         json_error("database_open_failed", "the music database could not be opened or rebuilt");
         return false;
     }
+    /* The player asks before rewriting an older index set; on a PC it is done right away. */
+    (void) metadata_db_migrate_indexes();
     return true;
 }
 
